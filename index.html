@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf4ff">
+  <title>NexGas — Personal Finance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">N</span><div><b>NexGas</b><small>PERSONAL FINANCE</small></div></div>
+      <nav>
+        <button class="nav active" data-page="dashboard">◫ <span>Dashboard</span></button>
+        <button class="nav" data-page="income">＋ <span>Pendapatan</span></button>
+        <button class="nav" data-page="expenses">− <span>Pengeluaran</span></button>
+        <button class="nav" data-page="savings">◇ <span>Simpanan</span></button>
+        <button class="nav" data-page="activity">↺ <span>Activity</span></button>
+      </nav>
+      <div class="side-note"><span class="cloud-dot"></span><small>Atur uang, tenangkan pikiran.</small></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div><p class="eyebrow">PERSONAL FINANCE</p><h1 id="pageTitle">Dashboard</h1></div>
+        <input id="monthPicker" type="month" aria-label="Pilih bulan">
+      </header>
+
+      <section class="welcome">
+        <div><p>OVERVIEW BULAN INI</p><h2>Keuangan lebih terarah.</h2><span>Catat uang masuk dan keluar, lalu pantau sampai akhir bulan.</span></div>
+        <div class="welcome-orb">N</div>
+      </section>
+
+      <section class="summary-grid">
+        <article class="summary-card balance"><span>Total saldo tersedia</span><h2 id="balance">Rp0</h2><small>Setelah pengeluaran & simpanan</small></article>
+        <article class="summary-card"><span>Pendapatan</span><h2 id="incomeTotal">Rp0</h2><small class="blue">Uang masuk bulan ini</small></article>
+        <article class="summary-card"><span>Pengeluaran</span><h2 id="expenseTotal">Rp0</h2><small class="pink">Uang keluar bulan ini</small></article>
+        <article class="summary-card"><span>Simpanan</span><h2 id="savingTotal">Rp0</h2><small class="blue">Uang yang disisihkan</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel budget-panel">
+          <div class="panel-heading"><div><p class="eyebrow">DAILY CONTROL</p><h3>Budget harian</h3></div><span class="soft-tag" id="budgetStatus">Belum ada data</span></div>
+          <div class="budget-number"><h2 id="dailyBudget">Rp0</h2><span>rata-rata tersedia / hari</span></div>
+          <div class="progress-track"><div id="budgetProgress"></div></div>
+          <div class="budget-stats"><div><small>Batas maksimal</small><b id="maxDaily">Rp0</b></div><div><small>Hari tersisa</small><b id="daysLeft">0 hari</b></div></div>
+          <div class="budget-inputs"><label>Batas minimal<input id="minLimit" type="number" min="0" placeholder="Contoh 20000"></label><label>Batas maksimal<input id="maxLimit" type="number" min="0" placeholder="Contoh 75000"></label><button id="saveBudget" class="primary">Simpan batas</button></div>
+        </article>
+
+        <article class="panel forecast-panel">
+          <div class="panel-heading"><div><p class="eyebrow">MONTHLY FORECAST</p><h3>Prediksi akhir bulan</h3></div><span class="forecast-icon">☁</span></div>
+          <p class="muted">Perkiraan saldo setelah kebutuhan terencana.</p>
+          <h2 id="forecast">Rp0</h2>
+          <div class="forecast-line"><span>Estimasi pengeluaran tersisa</span><b id="remainingExpense">Rp0</b></div>
+          <div class="forecast-line"><span>Saldo diperkirakan</span><b id="forecastBalance">Rp0</b></div>
+          <div class="forecast-tip" id="forecastTip">Tambahkan pendapatan dan transaksi untuk mulai melihat prediksi.</div>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel transaction-panel">
+          <div class="panel-heading"><div><p class="eyebrow">QUICK ENTRY</p><h3>Tambah transaksi</h3></div></div>
+          <form id="transactionForm">
+            <label>Jenis transaksi<select id="type"><option value="income">Pendapatan</option><option value="expense">Pengeluaran</option><option value="saving">Simpanan</option></select></label>
+            <label>Nama transaksi<input id="name" required maxlength="60" placeholder="Contoh: Gaji bulanan"></label>
+            <label>Nominal (Rp)<input id="amount" type="number" min="1" required placeholder="0"></label>
+            <label>Tanggal<input id="date" type="date" required></label>
+            <button class="primary full" type="submit">＋ Tambahkan transaksi</button>
+          </form>
+        </article>
+        <article class="panel activity-panel">
+          <div class="panel-heading"><div><p class="eyebrow">RECENT RECORDS</p><h3>Activity</h3></div><button class="text-button" data-open="activity">Lihat semua</button></div>
+          <div id="activityList" class="activity-list"><div class="empty">Belum ada aktivitas. Tambahkan transaksi pertama.</div></div>
+        </article>
+      </section>
+      <footer>NexGas <span>•</span> Catatan keuangan pribadi</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
